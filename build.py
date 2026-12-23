@@ -351,6 +351,16 @@ def main():
         subprocess.run([str(CRUBIT_EXE), '--help'], stdout=subprocess.DEVNULL, check=True)
 
     # Ninja commandline
+    # Own patches: each new file in uglyum-patches is applied once, also on a restored tree
+    applied_file = source_tree / 'uglyum_applied.txt'
+    applied = applied_file.read_text(encoding=ENCODING).split() if applied_file.exists() else []
+    for patch in sorted((_ROOT_DIR / 'uglyum-patches').glob('*.patch')):
+        if patch.name not in applied:
+            patches.apply_patches([patch], source_tree,
+                                  patch_bin_path=(source_tree / _PATCH_BIN_RELPATH))
+            applied.append(patch.name)
+            applied_file.write_text('\n'.join(applied), encoding=ENCODING)
+
     ninja_commandline = ['third_party\\ninja\\ninja.exe']
     if args.thread_count is not None:
         ninja_commandline.append('-j')

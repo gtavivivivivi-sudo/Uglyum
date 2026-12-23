@@ -15,6 +15,14 @@ inputs:
     description: Build arm binary
     required: false
     default: false
+  resume_run_id:
+    description: Run to restore the build tree from
+    required: false
+    default: ''
+  github_token:
+    description: Token to read artifacts of another run
+    required: false
+    default: ''
 outputs:
   finished:
     description: If a previous stage already finished the build, the stage will set all output variables to the input ones and exit

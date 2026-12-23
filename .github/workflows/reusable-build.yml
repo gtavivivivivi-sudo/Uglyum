@@ -2,6 +2,10 @@ name: reusable-build
 on:
   workflow_call:
     inputs:
+      resume_run_id:
+        type: string
+        required: false
+        default: ''
       python-version:
         type: string
         required: false
@@ -31,7 +35,9 @@ jobs:
         uses: ./.github/actions/stage
         with:
           finished: false
-          from_artifact: false
+          from_artifact: ${{ inputs.resume_run_id != '' }}
+          resume_run_id: ${{ inputs.resume_run_id }}
+          github_token: ${{ github.token }}
           x86: ${{ inputs.x86 }}
           arm: ${{ inputs.arm }}
     outputs:
