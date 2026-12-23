@@ -30,7 +30,7 @@ async function run() {
         await io.rmRF('C:\\ungoogled-chromium-windows\\build\\artifacts.zip');
     }
 
-    const args = ['build.py', '--ci', '-j', '2']
+    const args = ['build.py', '--ci', '-j', '4']
     if (x86)
         args.push('--x86')
     if (arm)
@@ -57,7 +57,7 @@ async function run() {
             }
             try {
                 await artifact.uploadArtifact(finalArtifactName, packageList,
-                    'C:\\ungoogled-chromium-windows\\build', {retentionDays: 4, compressionLevel: 0});
+                    'C:\\ungoogled-chromium-windows\\build', {retentionDays: 14, compressionLevel: 0});
                 break;
             } catch (e) {
                 console.error(`Upload artifact failed: ${e}`);
@@ -77,7 +77,7 @@ async function run() {
             }
             try {
                 await artifact.uploadArtifact(artifactName, ['C:\\ungoogled-chromium-windows\\artifacts.zip'],
-                    'C:\\ungoogled-chromium-windows', {retentionDays: 4, compressionLevel: 0});
+                    'C:\\ungoogled-chromium-windows', {retentionDays: 14, compressionLevel: 0});
                 break;
             } catch (e) {
                 console.error(`Upload artifact failed: ${e}`);

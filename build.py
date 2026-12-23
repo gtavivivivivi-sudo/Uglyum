@@ -358,7 +358,6 @@ def main():
     ninja_commandline.append('-C')
     ninja_commandline.append('out\\Default')
     ninja_commandline.append('chrome')
-    ninja_commandline.append('chromedriver')
     ninja_commandline.append('mini_installer')
 
     # Run ninja
